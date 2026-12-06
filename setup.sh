@@ -12,8 +12,8 @@ if [ "$(uname)" = Darwin ]; then
 	CFG="$HOME/Library/Application Support/obsidian"
 	ST=("$HOME/Library/Application Support/Syncthing/config.xml")
 else
-	command -v obsidian >/dev/null || sudo pacman -S --needed obsidian
-	command -v jq >/dev/null || sudo pacman -S --needed jq
+	command -v obsidian >/dev/null || sudo pacman -S --needed --noconfirm obsidian
+	command -v jq >/dev/null || sudo pacman -S --needed --noconfirm jq
 	CFG="${XDG_CONFIG_HOME:-$HOME/.config}/obsidian"
 	ST=("${XDG_STATE_HOME:-$HOME/.local/state}/syncthing/config.xml" "${XDG_CONFIG_HOME:-$HOME/.config}/syncthing/config.xml")
 fi
